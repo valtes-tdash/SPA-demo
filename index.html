@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SPA 動作確認テストサイト</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    ハッシュルーター型 SPA（ビルド不要・素のJS）。
+    「ルート（画面）ごと」に検証するためのデモページ。
+    被テスト要素はすべてライトDOM（XPath/CSSで参照可能）。
+    SPA 特有の挙動（クライアントルーティング / 非同期描画 / 再レンダリング /
+    ルートをまたいだ状態保持）を #/spa ルートに集約している。
+  -->
+  <header>
+    <h1 id="page-title">SPA テストページ</h1>
+    <p id="intro-text">
+      SPA（ハッシュルーティング）越しに検証するためのデモページです。
+    </p>
+    <nav id="main-nav">
+      <a id="nav-home" href="#/">ホーム</a>
+      <a id="nav-input" href="#/input">入力操作</a>
+      <a id="nav-mouse" href="#/mouse">マウス操作</a>
+      <a id="nav-select" href="#/select">選択操作</a>
+      <a id="nav-wait" href="#/wait">待機・特殊</a>
+      <a id="nav-verify" href="#/verify">検証</a>
+      <a id="nav-spa" href="#/spa">SPA特有</a>
+      <a id="nav-tab" href="#/tab">タブ</a>
+      <span id="route-indicator">現在のルート: -</span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ルートごとのビューがここに差し替え描画される -->
+    <div id="app-view"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
